@@ -1,3 +1,13 @@
+# Setup
+
+You need an [nft.storage API key](https://nft.storage/docs/#get-an-api-token) to upload resources. Once you have one save it to the `options` within the REPL.
+
+```javascript
+🌿 options.ipfsToken = 'YOUR_KEY'
+'YOUR_KEY'
+🌿 .save-options
+```
+
 # Simple
 
 ```javascript
