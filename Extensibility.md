@@ -1,4 +1,4 @@
-Since the repl uses the nodejs REPL it is easy to define your own functions and modules.
+Since the repl uses the nodejs REPL it is easy to define your own functions and modules. Scripts loaded with these mechanisms have access to the full repl environment so can use the various globally defined objects and default imports.
 
 # .editor
 
