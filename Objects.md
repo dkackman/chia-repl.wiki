@@ -21,8 +21,9 @@ Information needed by [nft_mint-nft](https://dkackman.github.io/chia-api/?urls.p
 
 ### ipfsData
 
-This is the out of the minter's `upload` function and is passed to `createNftFromIpfs`. createNftFromIpfs can also be called directly for a pre-existing ipfs folder. `dataUris`, `hash`, meta_uris`, and `meta_hash` are required.
+This is the out of the minter's `upload` function and is passed to `createNftFromIpfs`. createNftFromIpfs can also be called directly for a pre-existing ipfs folder. `dataUris`, `hash`, `meta_uris`, and `meta_hash` are required.
 
+```javascript
 {
   dataUris: [],
   hash: '',
@@ -31,3 +32,29 @@ This is the out of the minter's `upload` function and is passed to `createNftFro
   license_uris: [],
   license_hash: '',
 }
+```
+
+### fileInfo
+
+Used to point to and describe part of an NFT. All fields are required. 
+
+```javascript
+{
+  name: '',
+  type: '', // the MIME type of the file
+  filepath: ''
+};
+```
+
+
+### licenseFileInfo
+
+Used to point to and describe the NFT license. `type` and one of `filepath` or `uri` are required.
+
+```javascript
+{
+  type: '',     // the MIME type of the license file
+  filepath: '', // if present this will be upload with the NFT
+  uri: ''       // otherwise the license can point to a URI
+};
+```
