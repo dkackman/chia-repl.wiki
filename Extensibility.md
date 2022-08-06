@@ -1,3 +1,5 @@
+Since the repl uses the nodejs REPL it is easy to define your own functions and modules.
+
 # .editor
 
 This enters a edit mode where you can define functions that are subsequently available to be called.
