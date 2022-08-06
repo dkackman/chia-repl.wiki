@@ -4,13 +4,13 @@
 
 The NFT minter. 
 
-## Properties
+### Properties
 
 `licenseFileInfo` 
 
 License file to use for any minted NFT. Defualts to nothing.
 
-## Methods
+### Methods
 
 `async createNftFromFile(dataFileInfo, mintingInfo, metadata)`
 
