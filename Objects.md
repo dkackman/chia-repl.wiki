@@ -41,8 +41,8 @@ Used to point to and describe part of an NFT. All fields are required.
 ```javascript
 {
   name: '',
-  type: '', // the MIME type of the file
-  filepath: ''
+  type: '',     // the MIME type of the file
+  filepath: ''  // local full filesystem path to the file
 };
 ```
 
@@ -58,3 +58,36 @@ Used to point to and describe the NFT license. `type` and one of `filepath` or `
   uri: ''       // otherwise the license can point to a URI
 };
 ```
+
+### collectionMetadata
+
+The data structure used to describe the NFT and optionally its collection. Since `id` is a `uuid`, for a series NFT the collection should be generated once and reused for each `createNftMetadata` call.
+
+```javascript
+{
+  name: '',
+  id: '',     // a uuid - will be auto-populated by createCollecitonMetadata
+  attributes: [ { type: '', value: '' } ]
+}
+```
+
+### metadata
+
+The data structure used to describe the NFT and optionally its collection.
+
+```javascript
+{
+  format: 'CHIP-0007',  // auto-populated by createNftMetadata
+  name: '',
+  description: '',
+  minting_tool: 'chia-repl', // auto-populated
+  sensitive_content: false,
+  attributes: [ { trait_type: 'trait', value: 'value' } ],
+  collection: {
+    name: '',
+    id: '',     // a uuid - will be auto-populated by createCollecitonMetadata
+    attributes: [ { type: '', value: '' } ]
+  }
+}
+```
+
