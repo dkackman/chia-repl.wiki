@@ -34,7 +34,7 @@ you can do this:
 undefined
 🌿 await mintSimpleNFT(2, 'someaddres', 'somename', 'some file path', 'image/png')
 ```
-
+<!---
 # Your Own Modules
 
 At start up, the repl will [dynamically import](https://techsparx.com/nodejs/esnext/dynamic-import-2.html) any modules located in `options.scriptFolder`. Each module file has to have the `.mjs` file extension and use ES6 module export syntax. All of its exports will be available as a module with the base name of the file. for instance, with a named `mintHelper.mjs` like below will show up as `mintHelper` in the repl and its exports can be called like `await mintHelper.mintNFT(etc etc)`.
@@ -90,4 +90,4 @@ export async function createSimpleNFT(walletId, targetAddress, name, filepath, t
 }
 ```
 
-
+--->
