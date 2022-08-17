@@ -1,4 +1,4 @@
-# Description of Data Object That Get Passed Around
+# Description of Data Objects That Get Passed Around
 
 ## NFT
 
