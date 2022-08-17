@@ -21,7 +21,7 @@ Information needed by [nft_mint-nft](https://dkackman.github.io/chia-api/?urls.p
 
 ### ipfsData
 
-This is the out of the minter's `upload` function and is passed to `createNftFromIpfs`. createNftFromIpfs can also be called directly for a pre-existing ipfs folder. `dataUris`, `hash`, `meta_uris`, and `meta_hash` are required.
+This is the output of the minter's `upload` function and is passed to `createNftFromIpfs`. createNftFromIpfs can also be called directly for a pre-existing ipfs folder. `dataUris`, `hash`, `meta_uris`, and `meta_hash` are required.
 
 ```javascript
 {
