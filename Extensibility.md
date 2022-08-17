@@ -34,60 +34,35 @@ you can do this:
 undefined
 🌿 await mintSimpleNFT(2, 'someaddres', 'somename', 'some file path', 'image/png')
 ```
-<!---
-# Your Own Modules
 
-At start up, the repl will [dynamically import](https://techsparx.com/nodejs/esnext/dynamic-import-2.html) any modules located in `options.scriptFolder`. Each module file has to have the `.mjs` file extension and use ES6 module export syntax. All of its exports will be available as a module with the base name of the file. for instance, with a named `mintHelper.mjs` like below will show up as `mintHelper` in the repl and its exports can be called like `await mintHelper.mintNFT(etc etc)`.
+# Custom Modules
 
-*mintHelper.mjs*
+_experimental_
+
+At start up, the repl will [dynamically import](https://techsparx.com/nodejs/esnext/dynamic-import-2.html) any modules located in `options.scriptFolder`. Each module has to exist in its own sub-directory and there must be an `.mjs` file with the same name. For instance, in the `mintHelper` folder there will be `mintHelper.mjs`. Further, that mjs module has to have a default export that is a class which can be instantiated. The loaded module will have its own dependency tree, so those most also be installed alongside the mjs file.
+
+The class constructor will be passed a pointer to the repl context object so it has access to the same state as the repl, including the chia daemon. Once loaded, the module is available by name in the repl context. 
+
+The [examples](https://github.com/dkackman/chia-repl/tree/main/examples/scripts) folder demonstrates an user defined module that will make an NFT collection from the conents of a folder.
 
 ```javascript
-export async function mintNFT(walletId, targetAddress, name, filepath, type, description, traits = [], collectionMetaData = undefined) {
-    let dataFileInfo = {
-        name: name,
-        type: type,
-        filepath: filepath
-    };
-    let mintingInfo = {
-        wallet_id: walletId,
-        target_address: targetAddress,
-        royalty_address: targetAddress,
-        royalty_percentage: 250,
-        fee: 1000,
-    };
+let collectionMetaData = metadataFactory.createCollectionMetadata('my-folder-collection', [
+    ['Twitter', '@dkackman'],
+    ['webstite', 'https://github.com/dkackman/chia-repl']
+]);
 
-    // if no collection passed in create a simple one
-    if (collectionMetaData === undefined) {
-        collectionMetaData = metadataFactory.createCollectionMetadata(`${name}-collection`,
-            [
-                ['description', `${description} collection`],
-            ]);
-    }
-
-    let nftMetadata = metadataFactory.createNftMetadata(name,
-        collectionMetaData,
-        traits,
-        description);
-
-    // this is a link to an Apache 2.0 pdf
-    minter.licenseFileInfo = { type: 'application/pdf', uri: 'https://bafybeibbnjrv3nwlq6gnx3bd5l2uwozxek4sm6ad4j2gazgv3paouldvai.ipfs.nftstorage.link/license' };
-    await minter.createNftFromFile(dataFileInfo, mintingInfo, nftMetadata);
-}
-
-export async function createSimpleNFT(walletId, targetAddress, name, filepath, type) {
-    let dataFileInfo = {
-        name: name,
-        type: type,
-        filepath: filepath
-    };
-    let mintingInfo = {
-        wallet_id: walletId,
-        target_address: targetAddress,
-    };
-    let collectionMetaData = metadataFactory.createCollectionMetadata(`${name}-collection`);
-    let nftMetadata = metadataFactory.createNftMetadata(name, collectionMetaData);
-    await minter.createNftFromFile(dataFileInfo, mintingInfo, nftMetadata);
-}
+await mintHelper.mintCollectionFromFolder(2,
+    'txch1xvggspky3kh2tdwd252j04d6mjytsryexkpmgf4s22utu4qjvmfq5dfkzy',
+    collectionMetaData,
+    'C:\\tmp\\nft',
+    '.jpg',
+    10,
+    'txch1xvggspky3kh2tdwd252j04d6mjytsryexkpmgf4s22utu4qjvmfq5dfkzy',
+    150);
 ```
 
---->
+ This is helpful for tailoring the functionality of the chia-repl to your specific needs.
+
+
+
+
