@@ -39,11 +39,11 @@ undefined
 
 _experimental_
 
-At start up, the repl will [dynamically import](https://techsparx.com/nodejs/esnext/dynamic-import-2.html) any modules located in `options.scriptFolder`. Each module has to exist in its own sub-directory and there must be an `.mjs` file with the same name. For instance, in the `mintHelper` folder there will be `mintHelper.mjs`. Further, that mjs module has to have a default export that is a class which can be instantiated. The loaded module will have its own dependency tree, so those most also be installed alongside the mjs file.
+When a connection to the chia daemon is made, the repl will [dynamically import](https://techsparx.com/nodejs/esnext/dynamic-import-2.html) any modules located in `options.scriptFolder`. Each module has to exist in its own sub-directory and there must be an `.mjs` file with the same name. For instance, in the `mintHelper` folder there will be `mintHelper.mjs`. Further, that mjs module has to have a default export that is a class which can be instantiated. The loaded module will have its own dependency tree, so those most also be installed alongside the mjs file.
 
 The class constructor will be passed a pointer to the repl context object so it has access to the same state as the repl, including the chia daemon. Once loaded, the module is available by name in the repl context. 
 
-The [examples](https://github.com/dkackman/chia-repl/tree/main/examples/scripts) folder demonstrates an user defined module that will make an NFT collection from the conents of a folder.
+The [examples](https://github.com/dkackman/chia-repl/tree/main/examples/scripts) folder demonstrates an user defined module that will make an NFT collection from the contents of a folder.
 
 ```javascript
 let collectionMetaData = metadataFactory.createCollectionMetadata('my-folder-collection', [
